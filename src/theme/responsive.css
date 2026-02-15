@@ -1,0 +1,128 @@
+/* ============================================
+   拼音大師 — Responsive Styles
+   ============================================ */
+
+/* 平板 */
+@media (max-width: 768px) {
+    :root {
+        --space-xl: 24px;
+        --space-2xl: 32px;
+    }
+
+    .navbar {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .navbar__logo {
+        font-size: 1.1rem;
+    }
+
+    .navbar__link {
+        padding: var(--space-xs) var(--space-sm);
+        font-size: 0.8125rem;
+    }
+
+    .container {
+        padding: var(--space-lg) var(--space-md);
+    }
+
+    .mode-cards-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .mode-card {
+        padding: var(--space-xl) var(--space-lg);
+    }
+
+    .mode-card__icon {
+        font-size: 2.5rem;
+    }
+
+    .question-display__char {
+        font-size: 3.5rem;
+    }
+
+    .question-display__pinyin {
+        font-size: 1.375rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr 1fr !important;
+    }
+
+    .pinyin-grid {
+        grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)) !important;
+    }
+
+    .scoreboard {
+        gap: var(--space-md);
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .scoreboard__value {
+        font-size: 1.25rem;
+    }
+
+    .result-screen__score {
+        font-size: 2.5rem;
+    }
+
+    .result-screen__stats {
+        gap: var(--space-md);
+    }
+
+    .difficulty-selector {
+        flex-direction: column;
+    }
+
+    .page-header__title {
+        font-size: 1.375rem;
+    }
+
+    .leaderboard-item {
+        padding: var(--space-sm) var(--space-md);
+    }
+
+    .detail-panel {
+        padding: var(--space-xl);
+        margin: 0 var(--space-md);
+    }
+}
+
+/* 手機 */
+@media (max-width: 480px) {
+    .navbar__nav {
+        gap: 0;
+    }
+
+    .navbar__link {
+        padding: var(--space-xs) 6px;
+        font-size: 0.75rem;
+    }
+
+    .question-display__char {
+        font-size: 3rem;
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr !important;
+        gap: var(--space-sm) !important;
+    }
+
+    .category-tabs {
+        gap: 2px;
+    }
+
+    .category-tab {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+    }
+
+    .decompose-table {
+        font-size: 0.875rem;
+    }
+
+    .decompose-table .td-char {
+        font-size: 1.125rem;
+    }
+}
