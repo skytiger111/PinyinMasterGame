@@ -10,6 +10,13 @@ import { navigateTo } from '../engine/router';
 const engine = new GameEngine();
 let gameContainer: HTMLElement;
 
+// 簡單的音效播放器
+function playSound(type: 'correct' | 'wrong' | 'click') {
+    const audio = new Audio(`/audio/${type}.wav`);
+    audio.volume = 0.5;
+    audio.play().catch(() => {}); // 忽略錯誤 (例如檔案不存在)
+}
+
 export function renderChallenge(container: HTMLElement): void {
     gameContainer = container;
     showDifficultySelect();
@@ -213,6 +220,16 @@ function bindSubmit(): void {
 
 function showFeedback(correct: boolean, score: number): void {
     const q = engine.state.currentQuestion!;
+    const charEl = gameContainer.querySelector('#q-char')!;
+    
+    // 播放音效與動畫
+    if (correct) {
+        playSound('correct');
+        charEl.classList.add('bounce');
+    } else {
+        playSound('wrong');
+        charEl.classList.add('shake');
+    }
 
     // 禁用所有選項
     gameContainer.querySelectorAll<HTMLElement>('.option-btn').forEach(b => b.classList.add('option-btn--disabled'));

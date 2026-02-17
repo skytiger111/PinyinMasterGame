@@ -132,8 +132,12 @@ export class GameEngine {
         };
 
         this.state.currentQuestion = question;
-        this.state.timeRemaining = config.timeLimit;
         this.state.questionIndex++;
+
+        // 動態難度：連擊越高，時間越短
+        // 每 1 Combo 減少 0.5 秒，最多減少 5 秒，最低保留 4 秒
+        const speedUp = Math.min(this.state.combo * 0.5, 5);
+        this.state.timeRemaining = Math.max(4, config.timeLimit - speedUp);
 
         this.startTimer();
         return question;

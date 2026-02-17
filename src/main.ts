@@ -6,6 +6,7 @@ import './theme/base.css';
 import './theme/components.css';
 import './theme/responsive.css';
 import './theme/home.css';
+import './theme/effects.css'; // 新增特效樣式
 
 import { registerRoute, initRouter, navigateTo, type Route } from './engine/router';
 import { initSpeech } from './engine/speech';
